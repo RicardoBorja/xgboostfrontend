@@ -1,0 +1,1372 @@
+.nn-tunning-container,
+.nn-training-container,
+.nn-results-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Card styles */
+.nn-card {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding-top: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 45%;
+  min-width: 300px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tunning-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  padding-top: 20px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.tunning-sections .nn-card {
+  width: 100%;
+}
+
+.tunning-sections .nn-card:not(.nn-architecture-card) {
+  max-width: 600px;
+}
+
+.nn-card h3 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.nn-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  table-layout: fixed;
+}
+
+/* Specific styles for the training parameters table */
+.nn-card:not(.nn-architecture-card) table {
+  max-width: 450px; /* Make the table narrower */
+}
+
+/* Table container for better centering */
+.table-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.nn-card td {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.nn-card td:first-child {
+  width: 40%;
+  color: var(--text-color);
+  text-align: left;
+}
+
+.nn-card td:last-child {
+  width: 60%;
+  text-align: center;
+}
+
+.nn-card input[type="number"],
+.nn-card input[type="text"],
+.nn-card select {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.nn-card input[type="number"] {
+  width: 90%;
+}
+
+.nn-card input[type="text"] {
+  width: 90%;
+}
+
+.nn-card select {
+  width: 97%;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border-radius: 4px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* Selected parameters display */
+.nn-selected-params {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  padding-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid var(--border-color);
+}
+
+.nn-params-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.nn-params-summary p {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+  text-align: left;
+}
+
+/* Training methods */
+.training-methods {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.nn-training-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+.options-group {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 15px;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+}
+
+.options-group h3 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.option-row {
+  margin-bottom: 10px;
+}
+
+.option-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.option-row input,
+.option-row select {
+  width: 60%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+/* Checkbox styles */
+.metrics-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+/* Button styles */
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+}
+
+.button-container button:hover,
+.test-button:hover {
+  background-color: var(--primary-color);
+}
+
+.button-container button:disabled,
+.test-button:disabled {
+  background-color: var(--disabled-color);
+  cursor: not-allowed;
+}
+
+/* Results styles */
+.nn-metrics-results {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid var(--border-color);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.metric-card {
+  background-color: var(--card-bg-color);
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.metric-card h4 {
+  margin: 0 0 10px;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.nn-results-images {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.nn-results-images h3 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* .result-image { */
+/*   background-color: var(--card-bg); */
+/*   border-radius: 8px; */
+/*   padding: 15px; */
+/*   cursor: pointer; */
+/*   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); */
+/*   transition: transform 0.2s ease; */
+/*   border: 1px solid var(--border-color); */
+/* } */
+
+.result-image:hover {
+  transform: scale(1.02);
+}
+
+/* .result-image h4 { */
+/*   margin: 0 0 10px; */
+/*   color: var(--text-color); */
+/*   text-transform: capitalize; */
+/*   text-align: center; */
+/* } */
+
+/* .result-image img { */
+/*   width: 100%; */
+/*   height: auto; */
+/*   border-radius: 4px; */
+/* } */
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Loading spinner */
+.loadingIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 800px) {
+  .tunning-sections {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nn-training-options {
+    flex-direction: column;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .training-methods {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .method-button {
+    width: 100%;
+  }
+
+  .button-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .button-container button,
+  .test-button {
+    width: 100%;
+  }
+
+  .images-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-row label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .option-row input,
+  .option-row select {
+    width: 100%;
+  }
+}
+
+/* Neural Network Architecture Visualization */
+.nn-architecture-card {
+  width: 100%;
+  /* margin-bottom: 20px; */
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+.collapsible-header h3 {
+  margin-right: 10px;
+  margin-bottom: 0;
+}
+
+.collapsible-header svg {
+  font-size: 0.9em;
+}
+
+.architecture-content {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.architecture-layout {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Layer visualization styles */
+.layer-visualization {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 200px;
+  max-width: 350px;
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-items: center;
+  background-color: var(--card-bg-color);
+  padding: 25px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  width: 100%;
+}
+
+.layer-box {
+  width: 90%;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 10px;
+  transition: transform 0.2s ease;
+}
+
+.layer-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.layer-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: var(--primary-color);
+}
+
+.layer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  line-height: 1.2;
+  text-align: center;
+  width: 100%;
+}
+
+.layer-info span {
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.neurons-visual {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin: 5px 0;
+  max-width: 220px;
+  white-space: nowrap;
+  min-height: 20px;
+  overflow: visible;
+}
+
+.neuron {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  margin: 0 1px;
+}
+
+.input-layer .neuron,
+.output-layer .neuron {
+  background-color: var(--secondary-color);
+}
+
+.neuron-dots {
+  font-size: 0.8rem;
+  background-color: rgba(0, 123, 255, 0.1);
+  padding: 2px 5px;
+  border-radius: 10px;
+  margin-left: 4px;
+  color: var(--primary-color);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Layer actions and buttons */
+.layer-actions {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  gap: 5px;
+  z-index: 3;
+}
+
+.layer-button {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.edit-layer {
+  color: var(--primary-color);
+}
+
+.edit-layer:hover {
+  background-color: rgba(var(--primary-color-rgb), 0.1);
+  color: var(--primary-color);
+}
+
+.remove-layer {
+  color: var(--text-color);
+}
+
+.remove-layer:hover {
+  color: #ff4d4d;
+  background-color: rgba(255, 77, 77, 0.1);
+}
+
+.convert-layer {
+  color: var(--text-color);
+}
+
+.convert-layer:hover {
+  color: #ffa500;
+  background-color: rgba(255, 165, 0, 0.1);
+}
+
+/* Layer configuration form styles */
+.layer-configuration {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  padding-left: 15px;
+  position: relative;
+}
+
+.layer-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.layer-title-section h4 {
+  margin: 0;
+  color: var(--text-color);
+}
+
+.add-layer-button {
+  display: flex;
+  gap: 10px;
+}
+
+.add-layer-button button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.layer-config-form {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.layer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.layer-header h5 {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  flex: 1;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.input-group input,
+.input-group select {
+  flex: 2;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+/* Buttons for save/cancel */
+.save-button {
+  background-color: var(--secondary-color) !important;
+}
+
+.save-button:hover {
+  background-color: var(--secondary-hover) !important;
+}
+
+.cancel-button {
+  background-color: #888 !important;
+}
+
+.cancel-button:hover {
+  background-color: #666 !important;
+}
+
+/* Layers counter */
+.layers-counter {
+  margin-top: 10px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+  padding-left: 0;
+  width: 100%;
+}
+
+/* Make scrollbar thinner and more subtle */
+.layer-visualization::-webkit-scrollbar {
+  width: 6px;
+}
+
+.layer-visualization::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.layer-visualization::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.layer-visualization::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments for architecture visualization */
+@media (max-width: 800px) {
+  .architecture-layout {
+    flex-direction: column;
+  }
+
+  .layer-configuration {
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .layer-visualization {
+    max-width: 100%;
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-layer-button {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .add-layer-button button {
+    width: 100%;
+  }
+
+  .input-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .input-group input,
+  .input-group select {
+    width: 100%;
+  }
+}
+
+.config-item strong {
+  margin-right: 5px;
+}
+
+/* Responsive styles for configuration summary */
+@media (max-width: 600px) {
+  .nn-config-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .config-item {
+    width: 100%;
+    padding: 6px 0;
+  }
+}
+
+/* Toggle Switch for Cross Validation */
+.cv-toggle-container {
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.toggle-switch span {
+  font-weight: 500;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Styles for the number of folds input */
+.num-folds {
+  display: flex;
+  justify-content: center;
+}
+
+.num-folds label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.num-folds input {
+  width: 60px;
+  /* padding: 5px; */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Training Options Cards Layout */
+.options-cards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 800px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.options-card {
+  flex: 1;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.options-card h3 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.options-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.options-card td {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.options-card td:first-child {
+  width: 45%;
+  text-align: left;
+}
+
+.options-card td:last-child {
+  width: 55%;
+  text-align: center;
+}
+
+.options-card input,
+.options-card select {
+  width: 85%;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* Fix select dropdown width to match inputs */
+.options-card select {
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: auto;
+}
+
+/* Responsive styles for cards */
+@media (max-width: 768px) {
+  .options-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .options-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+/* Collapsible configuration card styles */
+.nn-config-card {
+  background-color: var(--button-bg-color);
+  color: white;
+  margin: 0 auto 15px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  max-width: 320px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.nn-config-header {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid #333;
+}
+
+.nn-config-header h3 {
+  margin: 0;
+  color: white;
+  padding: 10px;
+}
+
+.nn-config-header svg {
+  transition: transform 0.3s ease;
+}
+
+.nn-config-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.nn-config-content.expanded {
+  max-height: 500px;
+  padding-bottom: 10px;
+}
+
+.nn-config-summary {
+  padding: 10px;
+}
+
+.config-item {
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.config-item strong {
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .nn-config-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .config-item {
+    width: 100%;
+    padding: 6px 0;
+  }
+}
+
+/* Add to your NNStyles.css file */
+.frequency-section {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.frequency-section h3 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.frequency-text {
+  margin-bottom: 20px;
+}
+
+.frequency-text ul {
+  padding-left: 20px;
+  list-style-type: none;
+}
+
+.frequency-text li {
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+.frequency-text strong {
+  color: #0056b3;
+}
+
+/* Add to your NNStyles.css file */
+.collapsible-section {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.section-header:hover {
+  background-color: #e8e8e8;
+}
+
+.section-header h3 {
+  margin: 0 20px;
+  font-size: 1.1rem;
+}
+
+.section-header svg {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.collapsible-section ul {
+  padding: 15px;
+  margin: 0;
+}
+
+.fold-distribution {
+  border-top: 1px solid #e0e0e0;
+  padding: 10px 15px;
+}
+
+.fold-distribution:first-child {
+  border-top: none;
+}
+
+.fold-distribution h4 {
+  margin-top: 0;
+}
+
+/* Add to your NNStyles.css file */
+.fold-accuracies {
+  padding: 15px;
+}
+
+.fold-accuracy-item {
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.fold-name {
+  display: inline-block;
+  width: 80px;
+  font-weight: 500;
+}
+
+.fold-value {
+  margin-left: 10px;
+  color: #333;
+}
+
+.accuracy-bar {
+  height: 10px;
+  background-color: #4caf50;
+  border-radius: 5px;
+  margin-top: 5px;
+  transition: width 0.5s ease-in-out;
+}
+
+.nn-training-method-info {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.training-method-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background-color: var(--secondary-color);
+  color: white;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.download-section {
+  margin-top: 30px;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.download-section h3 {
+  margin-bottom: 15px;
+}
+
+.download-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 180px;
+  margin: 0 auto;
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.download-button:hover {
+  background-color: var(--primary-color);
+}
+
+.download-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Model Test Section */
+.model-test-section {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--card-bg-color);
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.model-test-section h3 {
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+.model-test-section p {
+  color: var(--text-secondary-color);
+  margin-bottom: 15px;
+}
+
+/* Test Results Section */
+/* Unified Results Section Styles */
+.test-results-section,
+.training-results-section {
+  margin: 30px 0;
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--card-bg-color);
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.test-results-section h3,
+.training-results-section h3 {
+  color: var(--text-color);
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 1.4em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.test-results-section p,
+.training-results-section p {
+  color: var(--text-secondary-color);
+  margin-bottom: 20px;
+  text-align: left;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.test-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 0;
+}
+
+.test-metric-item {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.test-metric-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.metric-label {
+  font-size: 0.9em;
+  color: var(--text-secondary-color);
+  margin-bottom: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.test-metric-value {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--text-color);
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+/* Unified Visualization Sections */
+.test-plots,
+.training-plots {
+  margin-top: 25px;
+}
+
+.test-plots h4,
+.training-plots h4 {
+  color: var(--text-color);
+  text-align: left;
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Unified Image Grids */
+.test-images-grid,
+.training-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  margin-top: 15px;
+}
+
+/* Unified Image Containers */
+.test-image-container,
+.training-image-container {
+  text-align: center;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 15px;
+  transition: box-shadow 0.2s ease;
+}
+
+.test-image-container:hover,
+.training-image-container:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.test-image-container h5,
+.training-image-container h5 {
+  color: var(--text-color);
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-transform: none;
+  word-break: break-word;
+}
+
+/* Unified Images */
+.test-image,
+.training-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.test-image:hover,
+.training-image:hover {
+  transform: scale(1.02);
+}
+
+/* ...existing code... */

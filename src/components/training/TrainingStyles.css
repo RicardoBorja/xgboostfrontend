@@ -1,0 +1,216 @@
+.training-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.training-container h2,
+.training-container p {
+  text-align: center;
+}
+
+.training-methods {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.method-button {
+  border: 1px solid #ccc;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  width: 160px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.method-button:hover {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--background-color);
+}
+
+.method-button.selected {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.method-button.selected:hover {
+  border: 1px solid #ccc;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.split-ratio,
+.num-folds,
+.rounds-input,
+.distribution-config {
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.split-ratio label,
+.num-folds label,
+.distribution-config label,
+.rounds-input label {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.split-ratio input,
+.num-folds input,
+.rounds-input input {
+  width: 80px;
+  padding: 8px;
+  margin-left: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.distribution-config select {
+  padding: 8px;
+  margin-left: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 150px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.distribution-config table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+}
+
+.distribution-config td {
+  padding: 6px;
+  border: 1px solid #ccc;
+  overflow: hidden;
+}
+
+.distribution-config td:first-child {
+  width: 40%;
+  text-align: right;
+}
+
+.distribution-config td:last-child {
+  width: 60%;
+}
+
+.distribution-config input {
+  width: 95%;
+  padding: 8px;
+  margin: 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.selected-params {
+  text-align: center;
+  width: 100%;
+}
+
+.selected-params h3 {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  padding: 10px;
+  margin: 0 auto 15px;
+  border-radius: 8px;
+  max-width: 300px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.train-button {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.train-button:hover {
+  background-color: var(--button-hover-border-color);
+}
+
+.loadingIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.split-ratio p {
+  margin: 5px 0 0 0;
+  font-size: 0.9em;
+  color: var(--text-color);
+}
+
+@media (max-width: 800px) {
+  .distribution-config table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .training-methods {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .method-button {
+    width: 100%;
+  }
+
+  .split-ratio label,
+  .num-folds label,
+  .distribution-config label,
+  .rounds-input label {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .split-ratio input,
+  .num-folds input,
+  .rounds-input input {
+    width: 100px;
+    margin-left: 0;
+  }
+
+  .distribution-config select {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .distribution-config td:first-child {
+    text-align: left;
+  }
+}
